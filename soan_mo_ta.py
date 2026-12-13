@@ -1,4 +1,6 @@
 """Trình soạn mô tả sản phẩm có hoàn tác và làm lại cho người bán Tiki."""
+
+
 class DescriptionEditor:
     # Trình soạn mô tả sản phẩm cho người bán trên Tiki: viết từng cụm từ, hoàn tác, làm lại.
     # undo() và redo() khi không có gì để làm thì giữ nguyên, không báo lỗi.
@@ -10,16 +12,19 @@ class DescriptionEditor:
     def write(self, part):
         self.parts.append(part)
         self.undo_stack.append(part)
+        self.redo_stack.clear()
 
     def undo(self):
-        part = self.undo_stack.pop()
-        self.parts.pop()
-        self.redo_stack.append(part)
+        if self.undo_stack:
+            part = self.undo_stack.pop()
+            self.parts.pop()
+            self.redo_stack.append(part)
 
     def redo(self):
         if self.redo_stack:
             part = self.redo_stack.pop()
             self.parts.append(part)
+            self.undo_stack.append(part)
 
     def text(self):
         return " ".join(self.parts)
