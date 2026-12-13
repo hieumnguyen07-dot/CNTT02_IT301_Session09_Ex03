@@ -108,4 +108,7 @@ Gọi $n$ là số cụm từ hiện có (hoặc tổng số cụm từ đã tha
 | 3\. Hoàn tác hết rồi làm lại hết: write("A"), write("B") -> undo() 2 lần -> redo() 2 lần -> text() | "A B" | Đúng ("A B") |
 | 4\. Viết mới xen giữa: write("A"), write("B"), write("C") -> undo() 2 lần -> write("X") -> redo() -> text() | "A X" (cụm "B", "C" không quay lại) | Đúng ("A X") |
 
+## 7. Vì sao hai ngăn xếp phù hợp với hoàn tác, làm lại hơn là một hàng đợi?
 
+* Thao tác nào được gỡ trước? Thao tác mới nhất / gần nhất (Last-In, First-Out — LIFO) phải được hoàn tác trước. Khi người bán viết "Tai nghe", rồi "không dây", rồi "chống ồn", bấm Hoàn tác phải gỡ "chống ồn" trước, rồi mới tới "không dây". Ngăn xếp (stack) tự nhiên đáp ứng cơ chế LIFO này.
+* Vì sao một hàng đợi (FIFO — First-In, First-Out) không phù hợp? Hàng đợi lấy phần tử vào trước ra trước, nên nếu dùng hàng đợi cho hoàn tác sẽ gỡ nhầm cụm đầu tiên ("Tai nghe") thay vì cụm vừa viết gần nhất ("chống ồn"). Ngoài ra, ta cần hai ngăn xếp (undo_stack và redo_stack) để khi hoàn tác một cụm, cụm đó được chuyển sang ngăn xếp làm lại theo đúng thứ tự ngược lại; nếu người dùng bấm Làm lại, cụm vừa bị gỡ gần nhất (đỉnh redo_stack) sẽ được khôi phục trước.
